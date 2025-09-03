@@ -1,0 +1,182 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Updated color system to match blue gradient app icon */
+  --background: #f0f4f8; /* Soft white background for main areas */
+  --foreground: #374151; /* Dark gray for primary text */
+  --card: #ffffff; /* White for card backgrounds */
+  --card-foreground: #374151; /* Dark gray for card text */
+  --popover: rgba(255, 255, 255, 0.95); /* Slightly transparent white for popovers */
+  --popover-foreground: #374151; /* Dark gray for popover text */
+  --primary: #007bff; /* Primary blue from icon gradient */
+  --primary-foreground: #ffffff; /* White for text on primary backgrounds */
+  --secondary: #0056b3; /* Darker blue for secondary buttons */
+  --secondary-foreground: #ffffff; /* White for text on secondary buttons */
+  --muted: #e1e7eb; /* Light gray for muted elements */
+  --muted-foreground: #6b7280; /* Medium gray for muted text */
+  --accent: #0056b3; /* Dark blue for accent elements */
+  --accent-foreground: #ffffff; /* White for text on accent backgrounds */
+  --destructive: #dc2626; /* Red for destructive actions */
+  --destructive-foreground: #ffffff; /* White for destructive action text */
+  --border: #e1e7eb; /* Light gray for border elements */
+  --input: #ffffff; /* White for input fields */
+  --ring: rgba(0, 123, 255, 0.5); /* Semi-transparent blue for focus rings */
+  --chart-1: #007bff; /* Primary blue for charts */
+  --chart-2: #0056b3; /* Darker blue for chart accents */
+  --chart-3: #a0d8e1; /* Light blue for chart variety */
+  --chart-4: #0066cc; /* Medium blue for chart variety */
+  --chart-5: #004499; /* Deep blue for chart variety */
+  --radius: 0.75rem; /* Rounded corners matching icon style */
+  --sidebar: #ffffff; /* White for sidebar background */
+  --sidebar-foreground: #374151; /* Dark gray for sidebar text */
+  --sidebar-primary: #007bff; /* Primary blue for sidebar accents */
+  --sidebar-primary-foreground: #ffffff; /* White for sidebar primary text */
+  --sidebar-accent: #0056b3; /* Dark blue for sidebar accent elements */
+  --sidebar-accent-foreground: #ffffff; /* White for sidebar accent text */
+  --sidebar-border: #e1e7eb; /* Light gray for sidebar borders */
+  --sidebar-ring: rgba(0, 123, 255, 0.5); /* Semi-transparent blue for sidebar focus rings */
+}
+
+.dark {
+  --background: #1e293b; /* Dark background */
+  --foreground: #f1f5f9; /* Light text */
+  --card: #334155; /* Dark cards */
+  --card-foreground: #f1f5f9; /* Light text on cards */
+  --popover: rgba(51, 65, 85, 0.95); /* Dark popovers */
+  --popover-foreground: #f1f5f9; /* Light popover text */
+  --primary: #007bff; /* Keep primary blue in dark mode */
+  --primary-foreground: #ffffff; /* White text on primary */
+  --secondary: #0056b3; /* Darker blue secondary */
+  --secondary-foreground: #ffffff; /* White text on secondary */
+  --muted: #475569; /* Muted dark text */
+  --muted-foreground: #94a3b8; /* Muted light text */
+  --accent: #0056b3; /* Blue accent */
+  --accent-foreground: #ffffff; /* White text on accent */
+  --destructive: #dc2626; /* Red destructive */
+  --destructive-foreground: #ffffff; /* White text on destructive */
+  --border: #475569; /* Dark borders */
+  --input: #334155; /* Dark input fields */
+  --ring: rgba(0, 123, 255, 0.5); /* Blue focus rings */
+  --sidebar: #1e293b; /* Dark sidebar */
+  --sidebar-foreground: #f1f5f9; /* Light sidebar text */
+  --sidebar-primary: #007bff; /* Blue sidebar primary */
+  --sidebar-primary-foreground: #ffffff; /* White sidebar text */
+  --sidebar-accent: #0056b3; /* Blue sidebar accent */
+  --sidebar-accent-foreground: #ffffff; /* White sidebar accent text */
+  --sidebar-border: #475569; /* Dark sidebar borders */
+  --sidebar-ring: rgba(0, 123, 255, 0.5); /* Blue sidebar rings */
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    /* Updated body background to match icon's soft blue gradient feel */
+    @apply bg-gradient-to-br from-background via-blue-50/30 to-background text-foreground min-h-screen;
+  }
+}
+
+/* Updated custom utilities to match blue gradient icon design */
+@layer utilities {
+  .gradient-primary {
+    background: linear-gradient(180deg, #a0d8e1 0%, #007bff 100%);
+  }
+
+  .gradient-secondary {
+    background: linear-gradient(135deg, #0056b3, #007bff);
+  }
+
+  .gradient-card {
+    background: linear-gradient(135deg, #ffffff, #f8fafc);
+  }
+
+  .glass-effect {
+    backdrop-filter: blur(16px);
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(160, 216, 225, 0.3);
+  }
+
+  .glass-dark {
+    backdrop-filter: blur(16px);
+    background: rgba(51, 65, 85, 0.95);
+    border: 1px solid rgba(0, 123, 255, 0.2);
+  }
+
+  .shadow-glow {
+    box-shadow: 0 0 30px rgba(0, 123, 255, 0.2);
+  }
+
+  .shadow-card {
+    box-shadow: 0 4px 20px rgba(0, 123, 255, 0.1), 0 2px 8px rgba(0, 0, 0, 0.05);
+  }
+
+  .shadow-elevated {
+    box-shadow: 0 20px 40px rgba(0, 123, 255, 0.15), 0 8px 16px rgba(0, 0, 0, 0.1);
+  }
+
+  .text-gradient {
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .border-gradient {
+    border-image: linear-gradient(135deg, #a0d8e1, #007bff) 1;
+  }
+
+  .icon-download {
+    background: linear-gradient(180deg, #a0d8e1 0%, #007bff 100%);
+    border-radius: 0.75rem;
+    padding: 0.75rem;
+    color: white;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
